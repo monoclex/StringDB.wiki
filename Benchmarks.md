@@ -1,20 +1,23 @@
-See [StringDB.Benchmarks](https://github.com/SirJosh3917/StringDB/tree/master/StringDB.Benchmarks) for how it's all calculated, but here's the results:
+``` ini
+
+BenchmarkDotNet=v0.10.14, OS=Windows 8.1 (6.3.9600.0)
+AMD FX(tm)-8350 Eight-Core Processor, 1 CPU, 8 logical and 4 physical cores
+Frequency=3919446 Hz, Resolution=255.1381 ns, Timer=TSC
+.NET Core SDK=2.1.300
+  [Host]     : .NET Core 2.1.0 (CoreCLR 4.6.26515.07, CoreFX 4.6.26515.06), 64bit RyuJIT
+  DefaultJob : .NET Core 2.1.0 (CoreCLR 4.6.26515.07, CoreFX 4.6.26515.06), 64bit RyuJIT
+
 
 ```
-                               Method |          Mean |         Error |        StdDev |
-------------------------------------- |--------------:|--------------:|--------------:|
-                     InsertRangeItems | 195,432.78 us | 2,723.7507 us | 2,547.7979 us | // Time to insert 10,000 items by calling InsertRange
-                    SingleInsertItems | 212,386.97 us | 1,795.3837 us | 1,679.4029 us | // Time to insert 10,000 items by using a foreach loop and calling Insert every time
-                      OverwriteValues | 239,823.59 us | 3,559.7038 us | 2,972.5136 us | // Time to overwrite all 10,000 items with a new value
-                      GetValueOfFirst |      14.15 us |     0.2977 us |     0.5946 us | // Time to get the very first item in the database
-                     GetValueOfMiddle |     645.72 us |    13.7221 us |    16.8520 us | // Time to get the item in the middle of the database
-                        GetValueOfEnd |   1,293.87 us |    19.3622 us |    18.1114 us | // Time to get the very last item in the database
-             IterateThroughEveryEntry |   1,215.84 us |    20.9416 us |    19.5888 us | // Time to iterate over all 10,000 items
- IterateThroughEveryEntryAndReadValue |  80,286.72 us | 1,296.4636 us | 1,149.2811 us | // Time to iterate over every entry and read the value
-                    CleanFromDatabase | 271,034.20 us | 2,572.4077 us | 2,280.3722 us | // Time taken to clean the database by using CleanFrom
-                      CleanToDatabase | 273,639.33 us | 2,416.1224 us | 2,260.0421 us | // Time taken to clean the database by using CleanTo
-
-1,000 us = 1 ms
-1,000 ms = 1 s
-
-1,000,000 us = 1 s
+|                               Method |          Mean |         Error |        StdDev |        Median |
+|------------------------------------- |--------------:|--------------:|--------------:|--------------:|
+|                     InsertRangeItems |  10,843.86 us |   329.1471 us |   960.1374 us |  10,521.85 us |
+|                    SingleInsertItems | 206,488.51 us | 1,912.0630 us | 1,788.5448 us | 206,917.40 us |
+|                      OverwriteValues | 169,087.83 us | 2,003.6287 us | 1,874.1953 us | 168,791.79 us |
+|             IterateThroughEveryEntry |   1,335.95 us |    19.0998 us |    16.9314 us |   1,332.99 us |
+| IterateThroughEveryEntryAndReadValue |  51,573.42 us |   639.1512 us |   597.8623 us |  51,760.93 us |
+|                      GetValueOfFirst |      15.86 us |     0.3126 us |     0.2924 us |      15.78 us |
+|                     GetValueOfMiddle |  22,351.33 us |   432.6538 us |   404.7046 us |  22,203.50 us |
+|                        GetValueOfEnd |  43,928.71 us |   628.3733 us |   587.7808 us |  44,036.82 us |
+|                    CleanFromDatabase | 234,400.98 us | 2,056.4290 us | 1,923.5848 us | 234,725.15 us |
+|                      CleanToDatabase | 235,812.67 us | 1,605.0913 us | 1,501.4032 us | 236,129.98 us |
