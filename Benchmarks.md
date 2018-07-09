@@ -9,6 +9,9 @@ Frequency=3919446 Hz, Resolution=255.1381 ns, Timer=TSC
 
 
 ```
+
+For 10,000 randomly generated items
+
 |                               Method |          Mean |         Error |        StdDev |        Median |
 |------------------------------------- |--------------:|--------------:|--------------:|--------------:|
 |                     InsertRangeItems |  10,843.86 us |   329.1471 us |   960.1374 us |  10,521.85 us |
