@@ -4,4 +4,4 @@ We're glad you're here. Enjoy the benefits of a modular, fluent, and easily unde
 
 - [Getting Started][getting_started]
 
-[getting_started]: ./wiki/Getting-Started
+[getting_started]: ./Getting-Started

@@ -6,5 +6,5 @@ Table of Contents:
 - [The StringDatabase utility][stringdatabase]
 - [The DatabaseBuilder fluent api][databasebuilder]
 
-[stringdatabase]: ./wiki/StringDatabase
-[databasebuilder]: ./wiki/DatabaseBuilder
+[stringdatabase]: ./StringDatabase
+[databasebuilder]: ./DatabaseBuilder
